@@ -23,9 +23,9 @@ Future<List<Trendmovie>> fetchTrendingPosters() async {
         );
       }
     }
-    return posters; // هترجع ليست من البوسترات
+    return posters;
   } else if (result is Failure<TrendingMedia>) {
-    // ممكن ترجعي ليست فاضية أو رسالة الخطأ
+
     //print(result.e);
     return [];
   } else {

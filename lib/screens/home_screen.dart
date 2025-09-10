@@ -24,14 +24,14 @@ class _HomeScreenState extends State<HomeScreen> {
           Text("Trending", style: STYLE.Lato_medium24),
           SizedBox(height: 30),
 
-          /// ✅ هنا بقى نستخدم Consumer علشان نسمع للداتا
+
           Expanded(
             child: Consumer<Trendprovider>(
               builder: (context, provider, child) {
                 final posters = provider.posters;
 
                 if (posters.isEmpty) {
-                  /// أول ما يفتح يجيب الداتا
+
                   provider.fetchTrendingPosters();
                   return Center(child: CircularProgressIndicator());
                 }
@@ -66,7 +66,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
 
-                        // ✅ الكونتينر الصغير فوق البوستر
+
                         Positioned(
                           top: 20,
                           right: 20,
@@ -97,7 +97,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           ),
                         ),
 
-                        // ✅ الاسم تحت البوستر
+
                         Positioned(
                           bottom: 10,
                           right: 30,

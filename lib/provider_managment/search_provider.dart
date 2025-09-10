@@ -15,7 +15,7 @@ bool get istyping => _istyping;
 
 set istyping(bool value) {
   _istyping = value;
-  notifyListeners(); // ✅ أي تغيير يحدّث الواجهة
+  notifyListeners();
 }
 
 
@@ -45,7 +45,6 @@ Future<void> searchfun(String query) async {
     ))
         .toList();
 
-    print("✅ عدد النتائج: ${Searchresult.length}");
     notifyListeners();
   } else {
     Searchresult.clear();

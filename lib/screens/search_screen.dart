@@ -1,4 +1,4 @@
-import 'dart:async'; // ✅ مهم عشان نستخدم Timer
+import 'dart:async';
 import 'package:find_movie/app_colors/colors.dart';
 import 'package:find_movie/font_style/fonts.dart';
 
@@ -17,27 +17,27 @@ class SearchScreen extends StatefulWidget {
 
 class _SearchScreenState extends State<SearchScreen> {
   final TextEditingController _controller = TextEditingController();
-  Timer? _debounce; // ✅ ده المسؤول عن تأخير البحث
+  Timer? _debounce;
 
   @override
   void dispose() {
-    _debounce?.cancel(); // ✅ لازم نلغي التايمر لما الصفحة تقفل
+    _debounce?.cancel();
     _controller.dispose();
     super.dispose();
   }
 
   void _onSearchChanged(String value, SearchProvider provider) {
-    // لو فيه تايمر شغال نلغي
+
     if (_debounce?.isActive ?? false) _debounce!.cancel();
 
-    // نشغل تايمر جديد
+
     _debounce = Timer(const Duration(milliseconds: 500), () {
       provider.istyping = value.isNotEmpty;
 
       if (value.isNotEmpty) {
         provider.searchfun(value);
       } else {
-        provider.Searchresult.clear(); // لو المستخدم مسح النص
+        provider.Searchresult.clear();
         provider.notifyListeners();
       }
     });
@@ -76,7 +76,7 @@ class _SearchScreenState extends State<SearchScreen> {
                   ),
                   SizedBox(height: 20),
 
-                  // ✅ عرض النتائج لو المستخدم بيكتب
+
                   Expanded(
                     child:  ListView.separated(
                       scrollDirection: Axis.vertical,
@@ -86,7 +86,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           margin: EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                           padding: EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: Colors.white.withOpacity(0.1), // شفاف شوية
+                            color: Colors.white.withOpacity(0.1),
                             borderRadius: BorderRadius.circular(20),
                             boxShadow: [
                               BoxShadow(
@@ -99,7 +99,7 @@ class _SearchScreenState extends State<SearchScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              // الصورة
+
                               Container(
                                 width: double.infinity,
                                 height: 400,
@@ -113,14 +113,14 @@ class _SearchScreenState extends State<SearchScreen> {
                               ),
                               SizedBox(height: 10),
 
-                              // العنوان
+
                               Text(
                                 movie.title,
                                 style: STYLE.Lato_regular24,
                               ),
                               SizedBox(height: 30),
 
-                              // الوصف
+
                               Text(
                                 movie.overview,
                                 style: STYLE.Lato_medium16,

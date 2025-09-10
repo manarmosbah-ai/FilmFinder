@@ -34,7 +34,7 @@ class Trendprovider extends ChangeNotifier {
     }
     else if (result is Failure<TrendingMedia>) {
       posters = [];
-      notifyListeners(); // ✅ حتى لو فشل، لازم أحدث الواجهة
+      notifyListeners();
     }
 
   }
